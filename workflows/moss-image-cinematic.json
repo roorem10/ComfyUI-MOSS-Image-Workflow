@@ -1,0 +1,970 @@
+{
+    "id":  "0367da29-31a7-4e90-8e0e-3c5f43a6a146",
+    "revision":  1,
+    "last_node_id":  20,
+    "last_link_id":  23,
+    "nodes":  [
+                  {
+                      "id":  20,
+                      "type":  "Note",
+                      "pos":  [
+                                  -540,
+                                  65
+                              ],
+                      "size":  [
+                                   510,
+                                   710
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  0,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+
+                                  ],
+                      "title":  "START HERE | Cinematic",
+                      "properties":  {
+
+                                     },
+                      "widgets_values":  [
+                                             "MOSS-Image v1.1 | Cinematic\n2560 x 1088 | 50 steps | Batch 1\n\nUse ComfyUI core 0.42.1 or newer.\nChoose an installed SFT or Base model in 01.\nKeep the Qwen loader set to moss_image.\n\nStart with Quick Preview if memory is tight.\nTry 768 x 768 and batch 1 if needed.\n\nThe store prompt is a reconstruction.\nKeep the seed fixed to compare checkpoints.\nChange only the model for a fair comparison.\n\nModel files and optional workflows\nhttps://github.com/roorem10/ComfyUI-MOSS-Image-Workflow#setup"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "text":  "MOSS-Image v1.1 | Cinematic\n2560 x 1088 | 50 steps | Batch 1\n\nUse ComfyUI core 0.42.1 or newer.\nChoose an installed SFT or Base model in 01.\nKeep the Qwen loader set to moss_image.\n\nStart with Quick Preview if memory is tight.\nTry 768 x 768 and batch 1 if needed.\n\nThe store prompt is a reconstruction.\nKeep the seed fixed to compare checkpoints.\nChange only the model for a fair comparison.\n\nModel files and optional workflows\nhttps://github.com/roorem10/ComfyUI-MOSS-Image-Workflow#setup"
+                                               },
+                      "color":  "#432",
+                      "bgcolor":  "#653"
+                  },
+                  {
+                      "id":  1,
+                      "type":  "UNETLoader",
+                      "pos":  [
+                                  20,
+                                  90
+                              ],
+                      "size":  [
+                                   490,
+                                   122
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  1,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "unet_name",
+                                         "name":  "unet_name",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "unet_name"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "weight_dtype",
+                                         "name":  "weight_dtype",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "weight_dtype"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "MODEL",
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        13
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "01 | MOSS model - SFT or Base",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "UNETLoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "moss_image_sft_bf16.safetensors",
+                                                            "directory":  "diffusion_models",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_bf16.safetensors"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "moss_image_sft_bf16.safetensors",
+                                             "default"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "unet_name":  "moss_image_sft_bf16.safetensors",
+                                                   "weight_dtype":  "default"
+                                               }
+                  },
+                  {
+                      "id":  2,
+                      "type":  "CLIPLoader",
+                      "pos":  [
+                                  20,
+                                  295
+                              ],
+                      "size":  [
+                                   490,
+                                   136
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  2,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "clip_name",
+                                         "name":  "clip_name",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "clip_name"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "type",
+                                         "name":  "type",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "type"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "device",
+                                         "name":  "device",
+                                         "shape":  7,
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "device"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "CLIP",
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        1,
+                                                        2
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "02 · QWEN3.5 TEXT ENCODER — W4A8 FOR LOWER VRAM",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPLoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "qwen3.5_9b_w4a8_gptq.safetensors",
+                                                            "directory":  "text_encoders",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "qwen3.5_9b_w4a8_gptq.safetensors",
+                                             "moss_image",
+                                             "default"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "clip_name":  "qwen3.5_9b_w4a8_gptq.safetensors",
+                                                   "type":  "moss_image",
+                                                   "device":  "default"
+                                               }
+                  },
+                  {
+                      "id":  3,
+                      "type":  "VAELoader",
+                      "pos":  [
+                                  20,
+                                  502
+                              ],
+                      "size":  [
+                                   490,
+                                   80
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  3,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "vae_name",
+                                         "name":  "vae_name",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "vae_name"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "VAE",
+                                          "name":  "VAE",
+                                          "type":  "VAE",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        23
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "03 | FLUX.2 VAE",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAELoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "flux2-vae.safetensors",
+                                                            "directory":  "vae",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae.safetensors"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "flux2-vae.safetensors"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "vae_name":  "flux2-vae.safetensors"
+                                               }
+                  },
+                  {
+                      "id":  15,
+                      "type":  "ModelSamplingAuraFlow",
+                      "pos":  [
+                                  560,
+                                  90
+                              ],
+                      "size":  [
+                                   375.4625,
+                                   90
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  5,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "model",
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  13
+                                     },
+                                     {
+                                         "localized_name":  "shift",
+                                         "name":  "shift",
+                                         "type":  "FLOAT",
+                                         "widget":  {
+                                                        "name":  "shift"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "sampling",
+                                         "name":  "sampling",
+                                         "shape":  7,
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "sampling"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "MODEL",
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        16
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Shift 5 · AuraFlow (NOT SD3; prevents noise issue)",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "ModelSamplingAuraFlow"
+                                     },
+                      "widgets_values":  [
+                                             5,
+                                             "flow"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "shift":  5,
+                                                   "sampling":  "flow"
+                                               }
+                  },
+                  {
+                      "id":  13,
+                      "type":  "SkipLayerGuidanceDiTSimple",
+                      "pos":  [
+                                  940,
+                                  90
+                              ],
+                      "size":  [
+                                   340,
+                                   260
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  8,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "model",
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  16
+                                     },
+                                     {
+                                         "localized_name":  "double_layers",
+                                         "name":  "double_layers",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "double_layers"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "single_layers",
+                                         "name":  "single_layers",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "single_layers"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "start_percent",
+                                         "name":  "start_percent",
+                                         "type":  "FLOAT",
+                                         "widget":  {
+                                                        "name":  "start_percent"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "end_percent",
+                                         "name":  "end_percent",
+                                         "type":  "FLOAT",
+                                         "widget":  {
+                                                        "name":  "end_percent"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "MODEL",
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        17
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Negative branch | layer 22",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SkipLayerGuidanceDiTSimple"
+                                     },
+                      "widgets_values":  [
+                                             "",
+                                             "22",
+                                             0,
+                                             1
+                                         ],
+                      "widgets_values_named":  {
+                                                   "double_layers":  "",
+                                                   "single_layers":  "22",
+                                                   "start_percent":  0,
+                                                   "end_percent":  1
+                                               }
+                  },
+                  {
+                      "id":  4,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  560,
+                                  400
+                              ],
+                      "size":  [
+                                   430,
+                                   240
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  6,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "clip",
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  1
+                                     },
+                                     {
+                                         "localized_name":  "text",
+                                         "name":  "text",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "text"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "CONDITIONING",
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        18
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Positive prompt",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             "A candid eye-level photograph inside a modern convenience store at night. One adult woman drawn in crisp cel-shaded anime style stands beside the glass drinks fridge. She wears a charcoal hoodie and pleated skirt, holds a small canned drink at eye level and carries a black shopping basket. She glances over her shoulder toward the camera. Colorful shelves blur in the left foreground. Cool fluorescent ceiling lights reflect in the glass and polished floor. Keep the store photorealistic, with believable reflections, contact shadows and perspective. Only the woman is illustrated."
+                                         ],
+                      "widgets_values_named":  {
+                                                   "text":  "A candid eye-level photograph inside a modern convenience store at night. One adult woman drawn in crisp cel-shaded anime style stands beside the glass drinks fridge. She wears a charcoal hoodie and pleated skirt, holds a small canned drink at eye level and carries a black shopping basket. She glances over her shoulder toward the camera. Colorful shelves blur in the left foreground. Cool fluorescent ceiling lights reflect in the glass and polished floor. Keep the store photorealistic, with believable reflections, contact shadows and perspective. Only the woman is illustrated."
+                                               }
+                  },
+                  {
+                      "id":  5,
+                      "type":  "CLIPTextEncode",
+                      "pos":  [
+                                  560,
+                                  720
+                              ],
+                      "size":  [
+                                   430,
+                                   200
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  7,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "clip",
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  2
+                                     },
+                                     {
+                                         "localized_name":  "text",
+                                         "name":  "text",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "text"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "CONDITIONING",
+                                          "name":  "CONDITIONING",
+                                          "type":  "CONDITIONING",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        19
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Negative prompt (optional)",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPTextEncode"
+                                     },
+                      "widgets_values":  [
+                                             ""
+                                         ],
+                      "widgets_values_named":  {
+                                                   "text":  ""
+                                               }
+                  },
+                  {
+                      "id":  6,
+                      "type":  "EmptyFlux2LatentImage",
+                      "pos":  [
+                                  1009.7766901773698,
+                                  522.7219036777624
+                              ],
+                      "size":  [
+                                   321.51328125,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  4,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "width",
+                                         "name":  "width",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "width"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "height",
+                                         "name":  "height",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "height"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "batch_size",
+                                         "name":  "batch_size",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "batch_size"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "LATENT",
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        20
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Cinematic | 2560 x 1088",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "EmptyFlux2LatentImage"
+                                     },
+                      "widgets_values":  [
+                                             2560,
+                                             1088,
+                                             1
+                                         ],
+                      "widgets_values_named":  {
+                                                   "width":  2560,
+                                                   "height":  1088,
+                                                   "batch_size":  1
+                                               }
+                  },
+                  {
+                      "id":  16,
+                      "type":  "KSampler",
+                      "pos":  [
+                                  1370,
+                                  290
+                              ],
+                      "size":  [
+                                   294.1900390625,
+                                   474
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  9,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "model",
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  17
+                                     },
+                                     {
+                                         "localized_name":  "positive",
+                                         "name":  "positive",
+                                         "type":  "CONDITIONING",
+                                         "link":  18
+                                     },
+                                     {
+                                         "localized_name":  "negative",
+                                         "name":  "negative",
+                                         "type":  "CONDITIONING",
+                                         "link":  19
+                                     },
+                                     {
+                                         "localized_name":  "latent_image",
+                                         "name":  "latent_image",
+                                         "type":  "LATENT",
+                                         "link":  20
+                                     },
+                                     {
+                                         "localized_name":  "seed",
+                                         "name":  "seed",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "seed"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "steps",
+                                         "name":  "steps",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "steps"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "cfg",
+                                         "name":  "cfg",
+                                         "type":  "FLOAT",
+                                         "widget":  {
+                                                        "name":  "cfg"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "sampler_name",
+                                         "name":  "sampler_name",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "sampler_name"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "scheduler",
+                                         "name":  "scheduler",
+                                         "type":  "COMBO",
+                                         "widget":  {
+                                                        "name":  "scheduler"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "localized_name":  "denoise",
+                                         "name":  "denoise",
+                                         "type":  "FLOAT",
+                                         "widget":  {
+                                                        "name":  "denoise"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "LATENT",
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        22
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Cinematic | Sampling",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "KSampler"
+                                     },
+                      "widgets_values":  [
+                                             608061515507312,
+                                             "fixed",
+                                             50,
+                                             3,
+                                             "euler",
+                                             "sgm_uniform",
+                                             1
+                                         ],
+                      "widgets_values_named":  {
+                                                   "seed":  608061515507312,
+                                                   "control_after_generate":  "fixed",
+                                                   "steps":  50,
+                                                   "cfg":  3,
+                                                   "sampler_name":  "euler",
+                                                   "scheduler":  "sgm_uniform",
+                                                   "denoise":  1
+                                               }
+                  },
+                  {
+                      "id":  17,
+                      "type":  "VAEDecode",
+                      "pos":  [
+                                  1745,
+                                  305
+                              ],
+                      "size":  [
+                                   300,
+                                   180
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  10,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "samples",
+                                         "name":  "samples",
+                                         "type":  "LATENT",
+                                         "link":  22
+                                     },
+                                     {
+                                         "localized_name":  "vae",
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  23
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "IMAGE",
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "slot_index":  0,
+                                          "links":  [
+                                                        21
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Decode image",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEDecode"
+                                     }
+                  },
+                  {
+                      "id":  18,
+                      "type":  "SaveImage",
+                      "pos":  [
+                                  2072.947880475493,
+                                  327.99836694263877
+                              ],
+                      "size":  [
+                                   480,
+                                   600
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  11,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "localized_name":  "images",
+                                         "name":  "images",
+                                         "type":  "IMAGE",
+                                         "link":  21
+                                     },
+                                     {
+                                         "localized_name":  "filename_prefix",
+                                         "name":  "filename_prefix",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "filename_prefix"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "localized_name":  "images",
+                                          "name":  "images",
+                                          "type":  "IMAGE",
+                                          "links":  null
+                                      }
+                                  ],
+                      "title":  "Save | Cinematic",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SaveImage"
+                                     },
+                      "widgets_values":  [
+                                             "moss-image/cinematic"
+                                         ],
+                      "widgets_values_named":  {
+                                                   "filename_prefix":  "moss-image/cinematic"
+                                               }
+                  }
+              ],
+    "links":  [
+                  [
+                      13,
+                      1,
+                      0,
+                      15,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      1,
+                      2,
+                      0,
+                      4,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      2,
+                      2,
+                      0,
+                      5,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      23,
+                      3,
+                      0,
+                      17,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      16,
+                      15,
+                      0,
+                      13,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      17,
+                      13,
+                      0,
+                      16,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      18,
+                      4,
+                      0,
+                      16,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      19,
+                      5,
+                      0,
+                      16,
+                      2,
+                      "CONDITIONING"
+                  ],
+                  [
+                      20,
+                      6,
+                      0,
+                      16,
+                      3,
+                      "LATENT"
+                  ],
+                  [
+                      22,
+                      16,
+                      0,
+                      17,
+                      0,
+                      "LATENT"
+                  ],
+                  [
+                      21,
+                      17,
+                      0,
+                      18,
+                      0,
+                      "IMAGE"
+                  ]
+              ],
+    "groups":  [
+                   {
+                       "id":  1,
+                       "title":  "01 - SWITCH MOSS MODEL / SHARED COMPONENTS",
+                       "bounding":  [
+                                        0,
+                                        -5,
+                                        535,
+                                        635
+                                    ],
+                       "color":  "#3f789e",
+                       "flags":  {
+
+                                 }
+                   },
+                   {
+                       "id":  2,
+                       "title":  "02 - PROMPTS \u0026 RESOLUTION",
+                       "bounding":  [
+                                        545,
+                                        335,
+                                        785,
+                                        650
+                                    ],
+                       "color":  "#8b6f40",
+                       "flags":  {
+
+                                 }
+                   },
+                   {
+                       "id":  3,
+                       "title":  "03 - SAMPLING (AURAFLOW + SLG)",
+                       "bounding":  [
+                                        535,
+                                        0,
+                                        1220,
+                                        360
+                                    ],
+                       "color":  "#7f6c9b",
+                       "flags":  {
+
+                                 }
+                   },
+                   {
+                       "id":  4,
+                       "title":  "04 - IMAGE OUTPUT",
+                       "bounding":  [
+                                        1720,
+                                        230,
+                                        925,
+                                        720
+                                    ],
+                       "color":  "#5d946d",
+                       "flags":  {
+
+                                 }
+                   }
+               ],
+    "config":  {
+
+               },
+    "extra":  {
+                  "ds":  {
+                             "scale":  0.4290001868408803,
+                             "offset":  [
+                                            600,
+                                            160
+                                        ]
+                         }
+              },
+    "version":  0.4
+}
